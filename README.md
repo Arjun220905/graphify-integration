@@ -61,7 +61,7 @@ python -B -m unittest -v
 python -B verify.py
 ```
 
-A live MeetStream recorder captured synthetic speech while the operator ran local CLI recall on previously indexed calls. The fresh transcript was imported from two sanitized dashboard segments. Direct authenticated GET has simulated transport coverage. The live indexing and MIA callback adapter has local synthetic coverage. Vendor callback delivery, authenticated GET and hosted CI still need verification. See the [CI workflow](.github/workflows/ci.yml).
+A private synthetic Google Meet verified live sentence delivery into Graphify, a MIA lookup with insufficient evidence before the fact was spoken, and cited MIA recall after live indexing. The connector imported the exact completed transcript over authenticated HTTPS. The first import updated one meeting and the repeat updated zero. Phrase search cited the intended sentence twice. Conflicting speaker-independent speech-recognition variants in the post-call transcript made structured owner recall abstain. Check the cited words when speech recognition is ambiguous. [GitHub Actions runs](https://github.com/Arjun220905/graphify-integration/actions/workflows/ci.yml)
 
 ## Live indexing and MIA recall
 
@@ -116,6 +116,6 @@ The bridge checks the bearer and MeetStream's `X-Bot-ID` before reading the appr
 ### Verify in a private synthetic call
 
 1. Confirm the QA configuration accepts live sentence delivery, post-call transcription and a MIA agent together. If the combination is unavailable, use an approved recorder and a separate authorized MIA bot in the same private room, each with its own bot binding and tokens. If that arrangement is also unavailable, report the split or blocked paths.
-2. Before playing the synthetic audio, ask for the launch owner in a fresh project and verify the tool has no evidence. Then play “Mira owns the launch.” Verify the actual webhook was accepted and indexed, and the bot's MIA tool readback cites that new fact at a provisional offset.
+2. Before playing the synthetic audio, ask for the launch owner in a fresh project and verify the tool has no evidence. Use the configured wake phrase, or turn off the wake-word gate for the private QA bot if it does not respond. Then play “Mira owns the launch.” Verify the actual webhook was accepted and indexed, and the bot's MIA tool readback cites that new fact at a provisional offset.
 3. After the call, find the successful post-call job in the recorder's transcription list. Confirm the job belongs to the recorder and matches the intended provider. Add its exact `transcript_id` to the approved bot's private config before running `sync --live follow-up`. The exact job path takes precedence. Without it, the bot-ID endpoint returns the first transcript, which may belong to a different run.
 4. Verify the API-imported evidence uses the final transcript's offset and that repeating the import updates zero meetings. Preserve only redacted evidence separately from the repository. [Post-call job lookup](https://docs.meetstream.ai/guides/transcription-recordings/providers/transcription-providers#fetching-post-call-transcripts) · [Bot-ID endpoint](https://docs.meetstream.ai/api-reference/api-endpoints/transcription/get-transcript-by-bot-id)
